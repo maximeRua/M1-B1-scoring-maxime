@@ -75,33 +75,72 @@
 - **Verdict** : des scores sensiblement identiques, perte même par rapport à 003, ce qui signifie que ce n'est pas le n_estimators ou max_depth et min_sample_leaf qui joue vraiment
 ---
 
-## 🏁 Évaluation finale sur holdout (modèle retenu)
+## 🏁 Évaluation finale sur holdout (modèle balanced)
 
-> **À remplir une seule fois**, à la tâche 5 du brief, avec la sortie de
-> l'appel unique `python src/evaluate.py --update-meta`, **après** avoir
-> choisi et promu ton modèle retenu parmi les `exp_NNN` ci-dessus.
-> Copie toute la sortie console de cette commande dans la section « holdout » de `experiments.md` : tu ne la relanceras pas, et c'est là que se trouvent la précision de la classe défaut et le rapport de classification.
 
 ### Sortie console complète de `python src/evaluate.py --update-meta`
 
-```text
-(colle ici)
-```
+{
+  "f1_macro": 0.6106,
+  "f1_default": 0.4349,
+  "roc_auc": 0.7346,
+  "confusion_matrix": [
+    [
+      3423,
+      1474
+    ],
+    [
+      387,
+      716
+    ]
+  ],
+  "classification_report": {
+    "Remboursé": {
+      "precision": 0.8984251968503937,
+      "recall": 0.6989993873800285,
+      "f1-score": 0.7862639255771219,
+      "support": 4897.0
+    },
+    "Défaut": {
+      "precision": 0.3269406392694064,
+      "recall": 0.6491387126019945,
+      "f1-score": 0.4348618281202551,
+      "support": 1103.0
+    },
+    "accuracy": 0.6898333333333333,
+    "macro avg": {
+      "precision": 0.6126829180599,
+      "recall": 0.6740690499910116,
+      "f1-score": 0.6105628768486885,
+      "support": 6000.0
+    },
+    "weighted avg": {
+      "precision": 0.7933672856817555,
+      "recall": 0.6898333333333333,
+      "f1-score": 0.7216645066613012,
+      "support": 6000.0
+    }
+  }
+}
 
-- **Date** : YYYY-MM-DD HH:MM
-- **Expérience retenue** : exp_NNN
+Updated models\pyrenex_risk_v2.json with metrics_holdout.
+
+- **Date** : 02/12/2026
+- **Expérience retenue** : exp_002
 - **Modèle persisté** : `models/pyrenex_risk_v2.joblib`
-- **Données holdout** : `data/lending_club_holdout.csv` (sha256 …, n=…)
+- **Données holdout** : `data/lending_club_holdout.csv` (sha256 4ee92fb4ac5afb5ac1e6f7f2cd878356538fa5e4f8bde9a6b5a4aaa82c8b4b12, n=6000)
 - **Métriques** :
-  - F1 macro : …
-  - F1 défaut : …
-  - ROC-AUC : …
-  - Recall défaut : …
+  - F1 macro : 0,6106
+  - F1 défaut :0.4349
+  - ROC-AUC :0.7346
+  - Recall défaut : 0.6491387126019945
 - **Matrice de confusion** :
 
 |  | Pred Fully Paid | Pred Charged Off |
 |---|---|---|
-| **Vrai Fully Paid** | … | … |
-| **Vrai Charged Off** | … | … |
+| **Vrai Fully Paid** | 3423 | 1474 |
+| **Vrai Charged Off** | 387 | 716 |
 
 - **Comparaison baseline 2017** : (cf. `verdict.md`)
+
+On peut changer de modèle, même s'il n'est pas encore idéal, l'ancien ne détecté que 5% de mauvais payeurs potentiels, celui-ci monte à 65%. EN contrepartie il a 30% de fausses alertes tandis que l'ancien était à environ 1%, ce qui va nécessité plus de vérification humaine pour éviter des rejets pour rien

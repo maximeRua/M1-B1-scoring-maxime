@@ -44,5 +44,21 @@
       "Fully Paid": 0,
       "Charged Off": 1
     }
+  },
+  "metrics_holdout": {
+    "f1_macro": 0.6106,
+    "f1_default": 0.4349,
+    "roc_auc": 0.7346,
+    "recall_default": 0.6491,
+    "confusion_matrix": [
+      [
+        3423,
+        1474
+      ],
+      [
+        387,
+        716
+      ]
+    ]
   }
 }
