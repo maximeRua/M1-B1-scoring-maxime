@@ -15,6 +15,16 @@ Le déroulé du jour est donné par la formatrice.
 
 ---
 
+## 🔁 Reproduire l'entraînement (Python 3.11, Windows PowerShell)
+
+```powershell
+python -m venv .venv; .venv\Scriptsctivate
+pip install -r requirements.txt
+python src/train.py --config balanced
+```
+
+---
+
 ## 🚀 Démarrage
 
 Python **3.11**, un environnement virtuel par repo (ne réutilise pas celui d'un autre brief).
@@ -93,17 +103,35 @@ Ordre de mobilisation détaillé : [`ressources/README.md`](./ressources/README.
 
 ---
 
-## 🧾 Les 3 preuves à coller ici (à la place d'une démo)
+## 🧾 Les 3 preuves
 
-Colle-les dans cette section de ton README, une fois ton modèle final committé.
-Tu les obtiens sans travail supplémentaire.
+### Preuve 1 — Baseline 2017 contre v2
 
-1. **Tableau de métriques** : baseline 2017 (test 2017, chiffres de son README) contre ton modèle v2 (holdout), le même que dans `verdict.md`. Les deux jeux diffèrent : la comparaison est indicative. « n.d. » si une métrique n'est pas dans le README baseline.
-2. **Sortie complète de `python contract_test.py`** : les 3 lignes « Contract test OK », « Robustesse OK », « Anti-fuite OK ». Dessous, une phrase par vérification : que protège `check_raw_input_robustness` ? que protège `check_no_leakage` ?
-3. **Taille et sha256 du modèle committé** :
-   ```bash
-   python -c "import hashlib, pathlib; p = pathlib.Path('models/pyrenex_risk_v2.joblib'); print(p.stat().st_size, hashlib.sha256(p.read_bytes()).hexdigest())"
-   ```
+| Métrique | baseline 2017 (test 2017) | v2 `balanced` (holdout) |
+|---|---|---|
+| F1 macro | 0.5018 | 0.6106 |
+| ROC-AUC | 0.7296 | 0.7346 |
+| Rappel défaut | 0.05 | 0.6491 |
+| Précision défaut | 0.61 | 0.3269 |
+
+Les deux jeux diffèrent : la comparaison est indicative. Seuil de décision : 0,5.
+
+### Preuve 2 — Sortie de `python contract_test.py`
+
+```text
+Contract test OK — shapes valides, probas dans [0,1], stabilité confirmée.
+Robustesse OK — modalités inconnues, valeurs manquantes et colonnes dans le désordre acceptées.
+Anti-fuite OK — cible hors des features, prétraitement appris sur le train interne seul.
+```
+
+- `check_raw_input_robustness` évite que le modèle plante en production face à une réponse jamais vue, une case vide ou des colonnes dans le désordre.
+- `check_no_leakage` évite des scores artificiellement bons, en vérifiant que la préparation n'a rien appris du test interne ni du holdout.
+
+### Preuve 3 — Taille (octets) et sha256 du modèle committé
+
+```text
+3441400 a0bae550254a8b8db7a2d13df881e6e872775bf915a3512cc0c23991cde3e06f
+```
 
 ---
 
