@@ -12,32 +12,67 @@
 
 ## exp_001 — RF par défaut
 
-- **Date** (facultative) : YYYY-MM-DD HH:MM
+- **Date** 01/12/2026
 - **Configuration** : default
 - **Hyperparamètres** : tous par défaut, `n_jobs=-1`, `random_state=42`
 - **Test interne** :
-  - F1 macro : …
-  - ROC-AUC : …
-- **Verdict** : …
+  - F1 macro :0.5136869401649095
+  - ROC-AUC : 0.7157316699776305
+- **Verdict** : le F1 est mauvais, le ROC-AUC est tout juste passable selon moi, proche du modèle idiot
 
 ---
 
-## exp_002 — RF balanced (TODO — remplis avec ta config)
+## exp_002 — RF balanced
 
-- **Date** (facultative) :
-- **Configuration** :
-- **Hyperparamètres** :
+- **Date** 01/12/2026
+- **Configuration** : balanced
+- **Hyperparamètres** : 
+        "n_estimators": 200,
+        "max_depth": 10,
+        "min_samples_leaf": 10,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": -1,
 - **Test interne** :
-  - F1 macro :
-  - ROC-AUC :
-- **Verdict** :
+  - F1 macro :  0.6154252576730618
+  - ROC-AUC : 0.7445160928449934
+- **Verdict** : Meilleur que la version par défaut mais toujours pas terrible. Meilleure ROC-AUC et F1 quasi égal à exp3 (écart de 0,003), avec des arbres plus simples
 
 ---
 
-## exp_003 — (TODO — ta variante ou mission étoile ⭐ si tu y vas)
+## exp_003 — 
 
-- ...
 
+- **Date** 01/12/2026
+- **Configuration** : exp3
+- **Hyperparamètres** : 
+        "n_estimators": 200,
+        "max_depth": 15,
+        "min_samples_leaf": 15,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": -1,
+- **Test interne** :
+  - F1 macro :  0.6185289401228404
+  - ROC-AUC : 0.7425350079841884
+- **Verdict** : des scores sensiblement identiques, à peine meilleur que pour balanced en ne touchant que à max_depth et min_sampte_leaf
+
+## exp_004 -
+
+
+- **Date** 01/12/2026
+- **Configuration** : exp4
+- **Hyperparamètres** : 
+        "n_estimators": 300,
+        "max_depth": 10,
+        "min_samples_leaf": 10,
+        "class_weight": "balanced",
+        "random_state": 42,
+        "n_jobs": -1,
+- **Test interne** :
+  - F1 macro :  0.615050319879184
+  - ROC-AUC : 0.7444010210740359
+- **Verdict** : des scores sensiblement identiques, perte même par rapport à 003, ce qui signifie que ce n'est pas le n_estimators ou max_depth et min_sample_leaf qui joue vraiment
 ---
 
 ## 🏁 Évaluation finale sur holdout (modèle retenu)
